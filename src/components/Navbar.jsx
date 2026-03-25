@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NAV_LINKS, BRAND } from '../data/navigation';
 
-function Navbar() {
+function Navbar({ theme = 'dark', onThemeToggle }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -39,9 +39,22 @@ function Navbar() {
                             </li>
                         ))}
                     </ul>
-                    <a href="#demo" className="btn btn--primary btn--sm navbar__cta">
-                        預約 Demo
-                    </a>
+                    
+                    <div className="navbar__actions">
+                        {onThemeToggle && (
+                            <button
+                                className="navbar__theme-btn"
+                                onClick={onThemeToggle}
+                                aria-label={`切換到${theme === 'light' ? '深色' : '淺色'}主題`}
+                                title={`切換到${theme === 'light' ? '深色' : '淺色'}主題`}
+                            >
+                                {theme === 'light' ? '🌙' : '☀️'}
+                            </button>
+                        )}
+                        <a href="#demo" className="btn btn--primary btn--sm navbar__cta">
+                            預約 Demo
+                        </a>
+                    </div>
                 </nav>
             </div>
         </header>

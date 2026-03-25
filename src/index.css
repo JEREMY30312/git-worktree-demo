@@ -2,7 +2,7 @@
    SalesPilot CRM — Design System & Global Styles
    ======================================== */
 
-/* --- CSS Custom Properties --- */
+/* --- CSS Custom Properties - Dark Theme (Default) --- */
 :root {
   /* Colors */
   --color-bg: #0a0e1a;
@@ -82,6 +82,47 @@
   /* Layout */
   --container-max: 1200px;
   --navbar-height: 72px;
+}
+
+/* --- CSS Custom Properties - Light Theme --- */
+[data-theme="light"] {
+  /* Colors */
+  --color-bg: #ffffff;
+  --color-bg-elevated: #f8fafb;
+  --color-bg-card: #f5f7fa;
+  --color-bg-card-hover: #eef2f7;
+  --color-surface: #ffffff;
+
+  --color-primary: #0066cc;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #0052a3;
+  --color-primary-glow: rgba(0, 102, 204, 0.15);
+
+  --color-accent: #0891b2;
+  --color-accent-light: #06b6d4;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  --color-text: #1f2937;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-text-inverse: #f1f5f9;
+
+  --color-border: rgba(31, 41, 55, 0.12);
+  --color-border-hover: rgba(31, 41, 55, 0.25);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 40px var(--color-primary-glow);
+}
+
+/* --- Smooth Theme Transition --- */
+body {
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 /* --- Reset & Base --- */
@@ -320,6 +361,43 @@ button {
   width: 100%;
 }
 
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.navbar__theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+}
+
+.navbar__theme-btn:hover {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: var(--color-primary-light);
+  transform: scale(1.05);
+}
+
+[data-theme="light"] .navbar__theme-btn {
+  background: rgba(0, 102, 204, 0.1);
+  border-color: var(--color-border);
+}
+
+[data-theme="light"] .navbar__theme-btn:hover {
+  background: rgba(0, 102, 204, 0.2);
+  border-color: var(--color-primary);
+}
+
 .navbar__toggle {
   display: none;
   flex-direction: column;
@@ -367,9 +445,20 @@ button {
     font-size: var(--text-lg);
   }
 
+  .navbar__actions {
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-3);
+  }
+
+  .navbar__theme-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
   .navbar__cta {
     width: 100%;
-    margin-top: var(--space-4);
+    margin-top: var(--space-2);
   }
 }
 
